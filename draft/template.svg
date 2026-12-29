@@ -1,0 +1,352 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1000 1414"
+     width="1000"
+     height="1414"
+     data-page="01"
+     data-reading-direction="rtl">
+  <title>第〇話 ページ1 SVG構図下書きテンプレート</title>
+
+  <defs>
+    <!-- スタイル定義 -->
+    <style>
+      .guide-line { fill: none; stroke: #8ecae6; stroke-width: 1.2; stroke-dasharray: 8 6; }
+      .persp-line { fill: none; stroke: #3a86ff; stroke-width: 1; stroke-dasharray: 5 5; opacity: 0.65; }
+      .horizon-line { fill: none; stroke: #2563eb; stroke-width: 1.5; stroke-dasharray: 10 4; opacity: 0.75; }
+      .bg-obj { fill: #d8dee9; stroke: #64748b; stroke-width: 1.5; }
+      .bg-dark { fill: #94a3b8; stroke: #475569; stroke-width: 1.5; }
+      .fg-silhouette { fill: #334155; stroke: #0f172a; stroke-width: 2; }
+      .char-body { fill: #e2e8f0; stroke: #1e293b; stroke-width: 2.2; stroke-linejoin: round; }
+      .char-accent { fill: #475569; stroke: #0f172a; stroke-width: 2; stroke-linejoin: round; }
+      .char-guide { fill: none; stroke: #ef4444; stroke-width: 1.2; opacity: 0.7; }
+      .gaze-line { fill: none; stroke: #f97316; stroke-width: 1.5; stroke-dasharray: 4 3; opacity: 0.85; }
+      .panel-border { fill: none; stroke: #111827; stroke-width: 3.5; }
+      .panel-border-bold { fill: none; stroke: #111827; stroke-width: 5; }
+      .balloon { fill: #ffffff; stroke: #111827; stroke-width: 2.2; }
+      .balloon-shout { fill: #ffffff; stroke: #111827; stroke-width: 2.8; stroke-linejoin: miter; }
+      .dialogue {
+        font-family: 'Noto Sans CJK JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', sans-serif;
+        font-size: 20px;
+        fill: #111827;
+        writing-mode: vertical-rl;
+        text-anchor: middle;
+      }
+      .sfx {
+        font-family: 'Noto Sans CJK JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', sans-serif;
+        font-weight: 900;
+        fill: #1e293b;
+        stroke: #ffffff;
+        stroke-width: 4;
+        paint-order: stroke;
+      }
+      .annot-badge { fill: #dc2626; }
+      .annot-badge-text {
+        font-family: 'Noto Sans CJK JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', sans-serif;
+        font-size: 15px;
+        font-weight: 700;
+        fill: #ffffff;
+        text-anchor: middle;
+        dominant-baseline: central;
+      }
+      .annot-label {
+        font-family: 'Noto Sans CJK JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        fill: #b91c1c;
+      }
+      .annot-sub {
+        font-family: 'Noto Sans CJK JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', sans-serif;
+        font-size: 12px;
+        fill: #1d4ed8;
+      }
+      .flow-arrow { fill: none; stroke: #e11d48; stroke-width: 3; stroke-dasharray: 8 5; opacity: 0.55; }
+    </style>
+
+    <!-- 矢印マーカー（視線誘導・視線方向） -->
+    <marker id="arrow-flow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e11d48"/>
+    </marker>
+    <marker id="arrow-gaze" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f97316"/>
+    </marker>
+
+    <!-- 明暗グラデーション（逆光・影の目安） -->
+    <linearGradient id="grad-rain-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#64748b" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#f1f5f9" stop-opacity="0.1"/>
+    </linearGradient>
+    <radialGradient id="grad-spotlight" cx="72%" cy="22%" r="65%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="60%" stop-color="#cbd5e1" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#1e293b" stop-opacity="0.72"/>
+    </radialGradient>
+
+    <!-- コマ別クリッピング領域（各コマIDは data-panel と一致させる） -->
+    <!-- コマ1: 上段 断ち切りワイド大ゴマ -->
+    <clipPath id="clip-panel-01">
+      <rect x="0" y="0" width="1000" height="450"/>
+    </clipPath>
+    <!-- コマ2: 中段右 バストアップ／肩越し構図 -->
+    <clipPath id="clip-panel-02">
+      <rect x="470" y="485" width="470" height="395"/>
+    </clipPath>
+    <!-- コマ3: 中段左 リアクション（斜めカット） -->
+    <clipPath id="clip-panel-03">
+      <polygon points="60,485 450,485 450,880 60,880"/>
+    </clipPath>
+    <!-- コマ4: 下段 決めゴマ（アオリ・クローズアップ） -->
+    <clipPath id="clip-panel-04">
+      <rect x="60" y="915" width="880" height="430"/>
+    </clipPath>
+  </defs>
+
+  <!-- 1. 用紙ガイド層（ref書き出し時は非表示） -->
+  <g id="layer-page-guides">
+    <rect x="0" y="0" width="1000" height="1414" fill="#fafafa"/>
+    <!-- 内枠（安全領域） -->
+    <rect x="60" y="70" width="880" height="1274" class="guide-line"/>
+    <text x="65" y="1368" class="annot-sub">B5比率テンプレート (1000x1414) / 内枠: 880x1274 / 右→左読み</text>
+  </g>
+
+  <!-- 2. コマ背景トーン層 -->
+  <g id="layer-panels-bg">
+    <rect x="0" y="0" width="1000" height="450" fill="#f1f5f9"/>
+    <rect x="470" y="485" width="470" height="395" fill="#ffffff"/>
+    <polygon points="60,485 450,485 450,880 60,880" fill="#f8fafc"/>
+    <rect x="60" y="915" width="880" height="430" fill="#e2e8f0"/>
+  </g>
+
+  <!-- 3. パース・構図ガイド層（アイレベル・消失点・パース補助線） -->
+  <g id="layer-perspective">
+    <!-- コマ1: 俯瞰1点透視（アイレベル高め y=155, VP=(430, 155)） -->
+    <g clip-path="url(#clip-panel-01)">
+      <line x1="0" y1="155" x2="1000" y2="155" class="horizon-line"/>
+      <circle cx="430" cy="155" r="5" fill="#2563eb"/>
+      <line x1="430" y1="155" x2="0" y2="390" class="persp-line"/>
+      <line x1="430" y1="155" x2="210" y2="450" class="persp-line"/>
+      <line x1="430" y1="155" x2="680" y2="450" class="persp-line"/>
+      <line x1="430" y1="155" x2="1000" y2="350" class="persp-line"/>
+      <line x1="430" y1="155" x2="1000" y2="40" class="persp-line"/>
+      <line x1="430" y1="155" x2="0" y2="20" class="persp-line"/>
+    </g>
+    <!-- コマ2: アイレベル標準（目線高さ y=625） -->
+    <g clip-path="url(#clip-panel-02)">
+      <line x1="470" y1="625" x2="940" y2="625" class="horizon-line"/>
+    </g>
+    <!-- コマ4: アオリ（アイレベル低め y=1280, 煽りパース） -->
+    <g clip-path="url(#clip-panel-04)">
+      <line x1="60" y1="1280" x2="940" y2="1280" class="horizon-line"/>
+      <line x1="500" y1="1280" x2="120" y2="915" class="persp-line"/>
+      <line x1="500" y1="1280" x2="880" y2="915" class="persp-line"/>
+    </g>
+  </g>
+
+  <!-- 4. 背景・空間オブジェクト層（前景・中景・背景） -->
+  <g id="layer-scene-bg">
+    <!-- コマ1: 雨の旧市街路地（遠景ビル＋左右の建物壁＋濡れた路面） -->
+    <g clip-path="url(#clip-panel-01)">
+      <rect x="0" y="0" width="1000" height="155" fill="url(#grad-rain-sky)"/>
+      <!-- 遠景シルエット -->
+      <path d="M 330 155 L 330 95 L 385 95 L 385 110 L 420 110 L 420 75 L 480 75 L 480 120 L 540 120 L 540 155 Z" class="bg-obj"/>
+      <!-- 左側ビル群（手前ほど大きく） -->
+      <polygon points="0,0 260,115 260,295 0,415" class="bg-dark"/>
+      <polygon points="260,115 360,145 360,210 260,295" class="bg-obj"/>
+      <!-- 右側ビル群 -->
+      <polygon points="1000,0 640,120 640,260 1000,380" class="bg-dark"/>
+      <polygon points="640,120 535,145 535,200 640,260" class="bg-obj"/>
+      <!-- 街灯と水たまり反射 -->
+      <line x1="745" y1="160" x2="745" y2="335" stroke="#334155" stroke-width="5"/>
+      <path d="M 745 165 Q 720 155 705 170" fill="none" stroke="#334155" stroke-width="4"/>
+      <circle cx="705" cy="175" r="9" fill="#fef08a" stroke="#475569" stroke-width="1.5"/>
+      <ellipse cx="475" cy="395" rx="150" ry="24" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5" opacity="0.8"/>
+    </g>
+
+    <!-- コマ2: 室内・窓枠背景 -->
+    <g clip-path="url(#clip-panel-02)">
+      <rect x="740" y="510" width="160" height="220" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+      <line x1="820" y1="510" x2="820" y2="730" stroke="#64748b" stroke-width="2"/>
+      <line x1="740" y1="620" x2="900" y2="620" stroke="#64748b" stroke-width="2"/>
+    </g>
+
+    <!-- コマ4: 見上げた夜空と建物エッジ -->
+    <g clip-path="url(#clip-panel-04)">
+      <polygon points="60,915 240,915 170,1345 60,1345" class="bg-dark"/>
+      <polygon points="790,915 940,915 940,1345 860,1345" class="bg-dark"/>
+    </g>
+  </g>
+
+  <!-- 5. 光源・明暗ブロック層 -->
+  <g id="layer-lighting">
+    <!-- コマ1: 街灯からの光円錐 -->
+    <g clip-path="url(#clip-panel-01)">
+      <polygon points="705,180 570,450 860,450" fill="#ffffff" opacity="0.35"/>
+    </g>
+    <!-- コマ4: ドラマチック逆光・周辺減光 -->
+    <g clip-path="url(#clip-panel-04)">
+      <rect x="60" y="915" width="880" height="430" fill="url(#grad-spotlight)"/>
+    </g>
+  </g>
+
+  <!-- 6. キャラクター造形・ポーズ・視線層 -->
+  <g id="layer-characters">
+    <!-- コマ1: 中景を歩く主人公シルエット（右→左方向へ歩行） -->
+    <g clip-path="url(#clip-panel-01)">
+      <g id="p01-char-a">
+        <!-- 足元の影 -->
+        <ellipse cx="475" cy="368" rx="34" ry="8" fill="#1e293b" opacity="0.45"/>
+        <!-- 体幹・コートシルエット -->
+        <polygon points="462,272 490,272 503,332 452,332" class="char-accent"/>
+        <!-- 脚（歩幅） -->
+        <path d="M 465 332 L 456 365 M 486 332 L 496 363" stroke="#0f172a" stroke-width="8" stroke-linecap="round"/>
+        <!-- 頭部＋フード -->
+        <ellipse cx="476" cy="252" rx="16" ry="19" class="char-body"/>
+        <path d="M 458 258 Q 476 226 494 258" fill="#334155" stroke="#0f172a" stroke-width="1.8"/>
+      </g>
+    </g>
+
+    <!-- コマ2: 肩越し（Over-the-shoulder）会話構図 -->
+    <g clip-path="url(#clip-panel-02)">
+      <!-- 主役（左向き・腕時計を見るバストアップ） -->
+      <g id="p02-char-a">
+        <!-- 胴体・肩ライン -->
+        <path d="M 555 880 L 575 715 Q 645 685 720 718 L 750 880 Z" class="char-body"/>
+        <!-- 襟・ジャケット表現 -->
+        <polygon points="615,703 650,765 685,705" class="char-accent"/>
+        <!-- 首 -->
+        <rect x="633" y="672" width="32" height="36" rx="8" class="char-body"/>
+        <!-- 頭部楕円＋顔向き十字ガイド（やや左下向き） -->
+        <ellipse cx="645" cy="618" rx="52" ry="64" class="char-body"/>
+        <path d="M 632 556 Q 618 618 634 680" class="char-guide"/>
+        <path d="M 594 624 Q 638 634 694 616" class="char-guide"/>
+        <!-- 髪シルエット -->
+        <path d="M 592 606 Q 596 544 652 548 Q 705 554 700 618 Q 684 585 654 582 Q 620 584 592 606 Z" class="char-accent"/>
+        <!-- 持ち上げた腕と腕時計 -->
+        <path d="M 580 825 L 610 755 L 668 772 L 656 805 L 598 848 Z" class="char-body"/>
+        <rect x="615" y="762" width="18" height="22" rx="3" fill="#0f172a"/>
+        <!-- 視線ライン（腕時計へ） -->
+        <line x1="622" y1="628" x2="624" y2="754" class="gaze-line" marker-end="url(#arrow-gaze)"/>
+      </g>
+      <!-- 前景ぼかし枠（手前右端の壁・障害物シルエットで奥行き演出） -->
+      <path d="M 885 485 L 940 485 L 940 880 L 855 880 Z" class="fg-silhouette" opacity="0.85"/>
+    </g>
+
+    <!-- コマ3: 相手のリアクション（斜め振り向き・驚き） -->
+    <g clip-path="url(#clip-panel-03)">
+      <g id="p03-char-b">
+        <!-- 胴体（右向きに振り向くひねり） -->
+        <path d="M 110 880 L 145 725 Q 230 695 310 735 L 340 880 Z" class="char-body"/>
+        <!-- 首 -->
+        <rect x="215" y="675" width="32" height="35" rx="8" class="char-body"/>
+        <!-- 頭部＋顔向き十字（右方向へ視線） -->
+        <ellipse cx="236" cy="618" rx="50" ry="62" class="char-body"/>
+        <path d="M 254 558 Q 268 618 250 678" class="char-guide"/>
+        <path d="M 188 615 Q 240 622 286 612" class="char-guide"/>
+        <!-- 髪シルエット -->
+        <path d="M 184 612 Q 190 548 242 548 Q 288 552 288 602 Q 262 578 232 580 Q 204 584 184 612 Z" class="char-accent"/>
+        <!-- 視線ライン（コマ2側へ） -->
+        <line x1="274" y1="616" x2="415" y2="616" class="gaze-line" marker-end="url(#arrow-gaze)"/>
+      </g>
+    </g>
+
+    <!-- コマ4: 決めゴマ（アオリ・主役クローズアップ＋枠外へ僅かに迫る迫力） -->
+    <g clip-path="url(#clip-panel-04)">
+      <g id="p04-char-a">
+        <!-- 広い肩幅（アオリ誇張） -->
+        <path d="M 250 1345 L 315 1175 Q 500 1120 685 1175 L 750 1345 Z" class="char-accent"/>
+        <!-- 頭部（大きく画面中央やや左寄り） -->
+        <ellipse cx="485" cy="1075" rx="95" ry="118" class="char-body"/>
+        <!-- 顔向き十字（見下ろしアングル：目線やや下カーブ） -->
+        <path d="M 476 958 Q 470 1075 480 1192" class="char-guide"/>
+        <path d="M 392 1068 Q 485 1044 578 1068" class="char-guide"/>
+        <!-- 髪シルエット -->
+        <path d="M 386 1058 Q 395 935 492 940 Q 590 946 584 1066 Q 545 1005 492 1002 Q 430 1004 386 1058 Z" class="char-accent"/>
+        <!-- 鋭い視線（読者側・カメラ目線） -->
+        <line x1="448" y1="1060" x2="478" y2="1064" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+        <line x1="504" y1="1064" x2="536" y2="1060" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- 7. 効果線・環境エフェクト・オノマトペ層 -->
+  <g id="layer-effects">
+    <!-- コマ1: 雨粒の斜線 -->
+    <g clip-path="url(#clip-panel-01)" stroke="#475569" stroke-width="1.2" opacity="0.45">
+      <line x1="120" y1="20" x2="80" y2="190"/>
+      <line x1="290" y1="10" x2="245" y2="210"/>
+      <line x1="580" y1="25" x2="535" y2="225"/>
+      <line x1="860" y1="15" x2="815" y2="230"/>
+      <text x="175" y="345" class="sfx" font-size="38" transform="rotate(-10 175 345)">ザー…</text>
+    </g>
+    <!-- コマ4: 決めゴマ集中線 -->
+    <g clip-path="url(#clip-panel-04)" stroke="#1e293b" stroke-width="1.8" opacity="0.45">
+      <line x1="60" y1="915" x2="280" y2="1020"/>
+      <line x1="60" y1="1050" x2="265" y2="1070"/>
+      <line x1="60" y1="1220" x2="275" y2="1135"/>
+      <line x1="940" y1="915" x2="710" y2="1020"/>
+      <line x1="940" y1="1060" x2="725" y2="1075"/>
+      <line x1="940" y1="1240" x2="715" y2="1145"/>
+      <text x="190" y="1020" class="sfx" font-size="44" transform="rotate(-8 190 1020)">ドンッ</text>
+    </g>
+  </g>
+
+  <!-- 8. コマ枠線層（data-panel 属性を必ず付与：コマ別切り出しの基準） -->
+  <g id="layer-panel-borders">
+    <!-- コマ1: 上左右断ち切り（下辺のみ枠線表示、bounding-box 参照用に transparent rect を配置） -->
+    <rect id="panel-01" data-panel="01" x="0" y="0" width="1000" height="450" fill="none" stroke="none"/>
+    <line x1="0" y1="450" x2="1000" y2="450" class="panel-border"/>
+
+    <!-- コマ2: 通常コマ -->
+    <rect id="panel-02" data-panel="02" x="470" y="485" width="470" height="395" class="panel-border"/>
+
+    <!-- コマ3: 通常コマ -->
+    <polygon id="panel-03" data-panel="03" points="60,485 450,485 450,880 60,880" class="panel-border"/>
+
+    <!-- コマ4: 強調太線（決めゴマ） -->
+    <rect id="panel-04" data-panel="04" x="60" y="915" width="880" height="430" class="panel-border-bold"/>
+  </g>
+
+  <!-- 9. フキダシ・セリフ仮配置層 -->
+  <g id="layer-balloons">
+    <!-- コマ1: ナレーション四角枠（右上） -->
+    <rect x="820" y="42" width="110" height="235" class="balloon"/>
+    <text x="875" y="160" class="dialogue">その街では雨が止まない</text>
+
+    <!-- コマ2: キャラAセリフ（左上余白に配置、顔を避ける） -->
+    <path d="M 550 515 C 595 515 612 548 612 595 C 612 638 594 666 566 672 L 598 692 L 552 676 C 510 676 490 642 490 595 C 490 548 510 515 550 515 Z" class="balloon"/>
+    <text x="550" y="596" class="dialogue">約束の時間だ</text>
+
+    <!-- コマ3: キャラBリアクション（右上） -->
+    <ellipse cx="378" cy="565" rx="52" ry="62" class="balloon"/>
+    <text x="378" y="565" class="dialogue">まさか…！</text>
+
+    <!-- コマ4: 決めゼリフ（右空間に大きく配置） -->
+    <polygon points="755,955 778,975 815,945 818,988 860,980 842,1022 880,1045 844,1072 868,1110 822,1112 812,1152 775,1128 730,1148 738,1106 675,1095 724,1065 698,1035 734,1018 718,976 752,985" class="balloon-shout"/>
+    <text x="782" y="1050" class="dialogue">始めるぞ！</text>
+  </g>
+
+  <!-- 10. 編集者レビュー用注釈層（ref PNG書き出し時は自動非表示） -->
+  <g id="layer-annotations">
+    <!-- コマ番号バッジ＋ショット／カメラメモ -->
+    <circle cx="965" cy="30" r="16" class="annot-badge"/>
+    <text x="965" y="30" class="annot-badge-text">1</text>
+    <text x="24" y="34" class="annot-label">[P1-K1] 俯瞰ロング / 1点透視 / 上左右断ち切り</text>
+    <text x="24" y="54" class="annot-sub">意図: 雨の旧市街の閉塞感と主人公の孤立を提示</text>
+
+    <circle cx="918" cy="508" r="15" class="annot-badge"/>
+    <text x="918" y="508" class="annot-badge-text">2</text>
+    <text x="482" y="866" class="annot-label">[P1-K2] バストアップ / アイレベル / 手前壁フレーム</text>
+
+    <circle cx="428" cy="508" r="15" class="annot-badge"/>
+    <text x="428" y="508" class="annot-badge-text">3</text>
+    <text x="72" y="866" class="annot-label">[P1-K3] 振り向きミドル / 視線を右(K2)へ繋ぐ</text>
+
+    <circle cx="916" cy="940" r="16" class="annot-badge"/>
+    <text x="916" y="940" class="annot-badge-text">4</text>
+    <text x="78" y="1330" class="annot-label">[P1-K4] 決めゴマ / アオリ・クローズアップ / 逆光+集中線</text>
+
+    <!-- 視線誘導フロー矢印（右→左、上→下） -->
+    <path d="M 870 295 Q 690 365 480 355 Q 640 465 730 555 Q 520 620 265 620 Q 250 865 735 1020 Q 600 1080 485 1080"
+          class="flow-arrow"
+          marker-end="url(#arrow-flow)"/>
+  </g>
+</svg>
